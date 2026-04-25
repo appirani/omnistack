@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Omni Stack - Workload AI, Machine Learning & Management System">
+    <meta name="theme-color" content="#0f172a">
+    <title>OmniStack | Enterprise Employee Portal</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dark-mode"> 
+
+    <div class="bg-blur-circle" style="pointer-events: none; z-index: -10; position: absolute;"></div>
+    <div class="bg-particle-1" style="pointer-events: none; z-index: -10; position: absolute;"></div>
+    <div class="bg-particle-2" style="pointer-events: none; z-index: -10; position: absolute;"></div>
+
+    <div class="container" id="container">
+        
+        <div class="form-container sign-up-container">
+            <form onsubmit="handleRegister(event)" id="signup-form" aria-label="Sign Up Form">
+                <h1>Create Account</h1>
+                
+                <div class="google-btn pulse-hover" onclick="googleLogin()" role="button" aria-label="Sign up with Google" tabindex="0">
+                    <div class="google-icon-wrapper">
+                        <img class="google-icon" src="https://www.gstatic.com/images/branding/product/1x/gsa_512dp.png" alt="Google G Logo">
+                    </div>
+                    <p class="btn-text">Sign up with Google</p>
+                </div>
+                
+                <div class="separator-text" aria-hidden="true">OR REGISTER MANUALLY</div>
+                
+                <div class="input-group">
+                    <input type="text" id="reg-name" placeholder="Full Legal Name" required aria-required="true" />
+                    <input type="email" id="reg-email" placeholder="Email Address" required aria-required="true" />
+                    <input type="password" id="reg-pass" placeholder="Create Password" required aria-required="true" />
+                     <input type="password" id="reg-pass-confirm" placeholder="Confirm Password" required aria-required="true" />
+                </div>
+                
+                <button type="submit" class="main-btn pulse-hover">Initialize Account</button>
+            </form>
+        </div>
+
+        <div class="form-container sign-in-container">
+            <form onsubmit="handleLogin(event)" id="login-form" aria-label="Login Form">
+                <h1>Employee Login</h1>
+                
+                <div class="google-btn pulse-hover" onclick="googleLogin()" role="button" aria-label="Sign in with Google" tabindex="0">
+                    <div class="google-icon-wrapper">
+                        <img class="google-icon" src="https://www.gstatic.com/images/branding/product/1x/gsa_512dp.png" alt="Google G Logo">
+                    </div>
+                    <p class="btn-text">Sign in with Google</p>
+                </div>
+
+                <div class="separator-text" aria-hidden="true">OR LOGIN MANUALLY</div>
+
+                <div class="input-group">
+                    <input type="email" id="login-email" placeholder="Registered Email Address" required aria-required="true" />
+                    <input type="password" id="login-pass" placeholder="Account Password" required aria-required="true" />
+                </div>
+                
+                <button type="submit" class="main-btn pulse-hover" style="margin-top: 20px;">Authenticate Session</button>
+                
+                <p class="mobile-only-prompt">New to the portal? <span onclick="document.getElementById('signUp').click()" role="button" tabindex="0">Create Account</span></p>
+            </form>
+        </div>
+
+        <div class="overlay-container" id="overlay-section">
+            <div class="overlay">
+                <div class="overlay-panel overlay-left">
+                    <h1>Welcome Back!</h1>
+                    <p>To access your dashboard, performance metrics, and HR tools, please log in with your personal info.</p>
+                    <button class="ghost pulse-hover" id="signIn">Return to Sign In</button>
+                </div>
+                <div class="overlay-panel overlay-right">
+                    <h1>Hello, Want to Create Account!</h1>
+                    <p>Enter your personal details and start managing your workload efficiently with our AI-driven systems.</p>
+                    <button class="ghost pulse-hover" id="signUp">Create New Account</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-wrapper hidden" id="dashboard">
+        
+        <div class="mobile-top-bar">
+            <div class="mobile-brand">⚡ Omni Stack Core</div>
+            <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Open Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <aside class="sidebar" id="main-sidebar" aria-label="Main Application Menu">
+            <div class="brand desktop-only">⚡ Omni Stack</div>
+            
+            <nav class="nav-list" aria-label="Main Navigation">
+                
+                <div class="menu-item active employee-nav" onclick="switchTab('home')" role="button" tabindex="0">
+                    <i class="fas fa-home"></i> <span>Dashboard</span>
+                </div>
+                
+                <div class="menu-item employee-nav" onclick="switchTab('ai-trends')" role="button" tabindex="0">
+                    <i class="fas fa-chart-line"></i> <span>Live AI Market Trends</span>
+                </div>
+                <div class="menu-item employee-nav" onclick="switchTab('trending-orgs')" role="button" tabindex="0">
+                    <i class="fas fa-globe"></i> <span>Trending Companies</span>
+                </div>
+                
+                <div class="menu-item admin-only hidden" id="hr-analytics-nav" onclick="switchTab('hr-dashboard')" role="button" tabindex="0">
+                    <i class="fas fa-chart-pie"></i> <span>HR Intelligence & ML</span>
+                </div>
+                <div class="menu-item admin-only hidden" onclick="switchTab('hr-progress')" role="button" tabindex="0">
+                    <i class="fas fa-tasks"></i> <span>Org. Progress Tracker</span>
+                </div>
+                <div class="menu-item admin-only hidden" onclick="switchTab('hr-notify')" role="button" tabindex="0">
+                    <i class="fas fa-bullhorn"></i> <span>Global Broadcasts</span>
+                </div>
+                <div class="menu-item admin-only hidden" id="admin-nav" onclick="switchTab('overload')" role="button" tabindex="0">
+                    <i class="fas fa-user-shield"></i> <span>ML Overload Tracker</span>
+                </div>
+
+                <div class="menu-item" onclick="switchTab('profile')" role="button" tabindex="0">
+                    <i class="fas fa-user"></i> <span>My Profile</span>
+                </div>
+                <div class="menu-item employee-nav" onclick="switchTab('tasks')" role="button" tabindex="0">
+                    <i class="fas fa-list-ul"></i> <span>Assignments</span>
+                </div>
+                <div class="menu-item employee-nav" onclick="switchTab('attendance')" role="button" tabindex="0">
+                    <i class="fas fa-calendar-check"></i> <span>My Attendance</span>
+                </div>
+                <div class="menu-item" onclick="switchTab('payroll')" role="button" tabindex="0">
+                    <i class="fas fa-file-invoice-dollar"></i> <span>Financial & Payroll</span>
+                </div>
+                <div class="menu-item" onclick="switchTab('performance')" role="button" tabindex="0">
+                    <i class="fas fa-chart-bar"></i> <span>My Results</span>
+                </div>
+                <div class="menu-item" onclick="switchTab('team')" role="button" tabindex="0">
+                    <i class="fas fa-users"></i> <span>Corporate Directory</span>
+                </div>
+                <div class="menu-item" onclick="switchTab('policy')" role="button" tabindex="0">
+                    <i class="fas fa-book"></i> <span>All Materials</span>
+                </div>
+                <div class="menu-item employee-nav" onclick="switchTab('support')" role="button" tabindex="0">
+                    <i class="fas fa-edit"></i> <span>Submit Grievance</span>
+                </div>
+            </nav>
+
+            <div class="menu-item logout pulse-hover" onclick="logout()" role="button" tabindex="0">
+                <i class="fas fa-sign-out-alt"></i> <span>Terminate Session</span>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="content-header">
+                <div class="header-left">
+                    <h2 id="page-title">System Overview</h2>
+                </div>
+                
+                <div class="header-right-actions">
+                    <button class="theme-toggle-btn pulse-hover" onclick="toggleTheme()" aria-label="Toggle Theme">
+                        <i class="fas fa-moon" id="theme-icon"></i>
+                    </button>
+
+                    <div class="user-profile pulse-hover" id="profile-dropdown-trigger" onclick="toggleProfileDropdown()" role="button" tabindex="0">
+                        <div class="user-info-text">
+                            <span id="header-name">System User</span>
+                            <small id="header-role">Active Session <i class="fas fa-chevron-down" style="font-size: 10px; margin-left: 5px;"></i></small>
+                        </div>
+                        <img src="https://ui-avatars.com/api/?name=User&background=6366f1&color=fff" id="header-avatar" alt="User Avatar">
+                        
+                        <div class="profile-dropdown hidden" id="profile-dropdown">
+                            <div class="dropdown-item" onclick="switchTab('profile'); event.stopPropagation();" role="button">
+                                <i class="fas fa-user-edit"></i> Edit Configuration
+                            </div>
+                            <div class="dropdown-item" onclick="toggleTheme(); event.stopPropagation();" role="button">
+                                <i class="fas fa-adjust"></i> Switch Visual Theme
+                            </div>
+                            <div class="dropdown-item text-danger" onclick="logout(); event.stopPropagation();" role="button">
+                                <i class="fas fa-shield-alt"></i> Secure Logout
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div id="view-home" class="view-section animate-up">
+                
+                <div class="announcement-banner hidden" id="employee-notification-banner">
+                    <i class="fas fa-bell fa-shake text-warning"></i> 
+                    <span id="latest-announcement">Listening for incoming broadcasts...</span>
+                </div>
+
+                <div class="card-grid">
+                    <div class="glass-card ai-status-card pulse-hover">
+                        <div class="card-icon"><i class="fas fa-brain"></i></div>
+                        <h3>Local Workload AI</h3>
+                        <p>Real-time analysis stream: <b class="status-optimal text-success">Optimal</b></p>
+                        <button onclick="trainModel()" class="sm-btn accent pulse-hover" style="margin-top: 10px;">Run Diagnostics</button>
+                        <div id="train-msg" class="status-subtext mt-10"></div>
+                    </div>
+                    
+                    <div class="glass-card task-stats-card pulse-hover">
+                        <div class="card-icon"><i class="fas fa-briefcase"></i></div>
+                        <h3>Pending Assignments</h3>
+                        <div class="big-stat">04</div>
+                        <span class="text-amber">Critical deadlines approaching</span>
+                    </div>
+                    
+                    <div class="glass-card leave-balance-card pulse-hover">
+                        <div class="card-icon"><i class="fas fa-calendar-check"></i></div>
+                        <h3>Leave Allowance</h3>
+                        <div class="big-stat">12 <small>Days</small></div>
+                        <span>Annual Paid Leave Balance</span>
+                    </div>
+                </div>
+                
+                <div class="glass-card data-table-card" style="margin-top: 20px;">
+                    <h3><i class="fas fa-network-wired text-primary"></i> Live Department Nodes (via CSV Engine)</h3>
+                    <div class="table-responsive">
+                        <table id="emp-table">
+                            </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-ai-trends" class="view-section hidden animate-up">
+                <div class="glass-card">
+                    <h3><i class="fas fa-chart-line text-primary"></i> Live AI Market Analysis</h3>
+                    <p class="text-muted" style="margin-bottom: 20px;">Real-time telemetry of trending skills and market demands powered by AI.</p>
+                    
+                    <div class="card-grid mt-20">
+                        <div class="glass-card p-20 pulse-hover" style="border-left: 4px solid var(--success);">
+                            <h4>Top Skill Demand</h4>
+                            <div class="big-stat text-success">Generative AI</div>
+                            <p>+314% YoY Growth in Job Market</p>
+                        </div>
+                        <div class="glass-card p-20 pulse-hover" style="border-left: 4px solid var(--primary);">
+                            <h4>Trending Market Sector</h4>
+                            <div class="big-stat text-primary">FinTech ML</div>
+                            <p>High adoption rate detected globally</p>
+                        </div>
+                        <div class="glass-card p-20 pulse-hover" style="border-left: 4px solid var(--warning);">
+                            <h4>AI Integration Readiness</h4>
+                            <div class="big-stat text-amber">84%</div>
+                            <p>Global organizational average</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-trending-orgs" class="view-section hidden animate-up">
+                <div class="glass-card">
+                    <h3><i class="fas fa-globe text-secondary"></i> Trending Companies & Industry Shifts</h3>
+                    <p class="text-muted" style="margin-bottom: 20px;">Live scan of industry competitors and emerging organizational structures.</p>
+                    <ul class="policy-list mt-20">
+                        <li class="hover-slide" style="padding: 15px; border: 1px solid var(--glass-border); border-radius: 10px; margin-bottom: 10px; display: flex; align-items: center; gap: 15px;">
+                            <i class="fas fa-arrow-up text-success pulse-animation" style="font-size: 20px;"></i> 
+                            <div><b>TechCorp Global:</b> Shifting to 4-day workload. AI efficiency up 40%.</div>
+                        </li>
+                        <li class="hover-slide" style="padding: 15px; border: 1px solid var(--glass-border); border-radius: 10px; margin-bottom: 10px; display: flex; align-items: center; gap: 15px;">
+                            <i class="fas fa-arrow-up text-success pulse-animation" style="font-size: 20px;"></i> 
+                            <div><b>InnovaData AI:</b> Mass hiring for Prompt Engineers and LLM specialists.</div>
+                        </li>
+                        <li class="hover-slide" style="padding: 15px; border: 1px solid var(--glass-border); border-radius: 10px; margin-bottom: 10px; display: flex; align-items: center; gap: 15px;">
+                            <i class="fas fa-arrow-down text-danger" style="font-size: 20px;"></i> 
+                            <div><b>LegacySystems Inc:</b> Downsizing manual QA roles due to automation tools.</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="view-hr-dashboard" class="view-section hidden animate-up">
+                
+                <div class="header-greeting glass-card pulse-hover" style="padding: 25px; margin-bottom: 25px; border-left: 5px solid var(--primary);">
+                    <h3 style="font-size: 22px; margin-bottom: 5px;">Hi Appi <i class="fas fa-crown text-warning glow-icon" style="font-size: 16px; margin-left: 10px;"></i></h3>
+                    <p style="color: var(--text-muted); font-size: 14px;">Welcome to the Super Admin Dashboard. Secure gateway active.</p>
+                </div>
+
+                <div class="glass-card mt-20" style="margin-bottom: 25px; border: 1px solid var(--primary); box-shadow: 0 0 15px rgba(99,102,241,0.2);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--glass-border); padding-bottom: 15px;">
+                        <h3 class="text-primary"><i class="fas fa-inbox fa-bounce" style="margin-right:10px;"></i> Live Employee Transmissions</h3>
+                        <span class="sm-btn pulse-hover" onclick="window.renderAdminInbox()" style="font-size:10px; background:var(--glass-bg); color:var(--text-main); border:1px solid var(--glass-border);"><i class="fas fa-sync-alt"></i> Refresh</span>
+                    </div>
+                    <div id="admin-inbox-list" class="mt-20" style="max-height: 250px; overflow-y: auto;">
+                        <p class="text-muted" style="text-align: center; font-style: italic;">Monitoring communication channels... No new transmissions.</p>
+                    </div>
+                </div>
+
+                <div class="card-grid" style="margin-bottom: 25px;">
+                    <div class="glass-card pulse-hover" style="display: flex; align-items: center; justify-content: space-between; padding: 20px;">
+                        <div style="display: flex; align-items: center;">
+                            <div class="card-icon-wrapper bg-light-purple">
+                                <i class="fab fa-python" style="font-size: 26px;"></i>
+                            </div>
+                            <div>
+                                <b style="font-size: 16px;">Python ML Process</b><br>
+                                <small style="color: var(--text-muted);">Predictive Engine Status</small>
+                            </div>
+                        </div>
+                        <div class="big-stat text-success" style="font-size: 22px; margin: 0;">Online</div>
+                    </div>
+
+                    <div class="glass-card pulse-hover" style="display: flex; align-items: center; justify-content: space-between; padding: 20px;">
+                        <div style="display: flex; align-items: center;">
+                            <div class="card-icon-wrapper bg-light-blue">
+                                <i class="fab fa-node-js" style="font-size: 26px;"></i>
+                            </div>
+                            <div>
+                                <b style="font-size: 16px;">Node API Server</b><br>
+                                <small style="color: var(--text-muted);">Active Socket Connections</small>
+                            </div>
+                        </div>
+                        <div class="big-stat" style="font-size: 26px; margin: 0; color: var(--primary);">531</div>
+                    </div>
+                </div>
+
+                <div class="card-grid">
+                    <div class="glass-card pulse-hover">
+                        <h3><i class="fas fa-microchip" style="color: var(--primary); margin-right: 8px;"></i> ML Accuracy Matrix</h3>
+                        <div class="big-stat" id="model-acc">--</div>
+                        <p style="color: var(--text-muted); font-size: 13px;">Confidence score on predictive data</p>
+                    </div>
+                    <div class="glass-card pulse-hover">
+                        <h3><i class="fas fa-users" style="color: #0052ff; margin-right: 8px;"></i> Total Org Nodes</h3>
+                        <div class="big-stat text-primary">1,248</div>
+                        <p style="color: var(--text-muted); font-size: 13px;">+24 active connections this cycle</p>
+                    </div>
+                    <div class="glass-card pulse-hover">
+                        <h3><i class="fas fa-exclamation-triangle text-danger" style="margin-right: 8px;"></i> Flight Risks</h3>
+                        <div class="big-stat text-danger">12</div>
+                        <p style="color: var(--text-muted); font-size: 13px;">AI calculated resignation probability</p>
+                    </div>
+                </div>
+
+                <div class="glass-card mt-20" style="padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+                    <h3><i class="fas fa-project-diagram" style="margin-right: 8px; color: var(--primary);"></i> Workload Dataset Visualization</h3>
+                    <p style="margin-bottom: 20px; color: var(--text-muted);">Live parsing of Pandas DataFrame (workload.csv) generated by Python Engine.</p>
+                    
+                    <div class="graph-container" style="background: var(--input-bg); border-radius: 15px; padding: 25px; text-align: center; border: 1px dashed var(--glass-border); min-height: 350px; display: flex; align-items: center; justify-content: center; flex-direction: column; transition: all 0.3s ease;">
+                        
+                        <img id="ml-graph" src="" alt="Workload Analytics Graph" style="width: 100%; max-height: 450px; border-radius: 12px; display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.15);">
+                        
+                        <div id="graph-loader" style="padding: 50px; text-align: center;">
+                            <div class="spinner"></div>
+                            <p style="font-size: 18px; font-weight: 600; margin-bottom: 5px; margin-top:15px;">ML Environment Ready</p>
+                            <p style="color: var(--text-muted); font-size: 14px;">Click the initialization button below to fetch neural plot.</p>
+                        </div>
+                    </div>
+
+                    <button class="main-btn accent mt-20 pulse-hover glow-btn" style="width: 100%; font-size: 16px; padding: 15px; letter-spacing: 1px;" onclick="fetchMLAnalytics()">
+                        <i class="fas fa-play-circle" style="margin-right: 10px;"></i> Execute Real-Time CSV Training Protocol
+                    </button>
+                </div>
+            </div>
+
+            <div id="view-hr-progress" class="view-section hidden animate-up">
+                <div class="glass-card">
+                    <h3><i class="fas fa-tasks"></i> Global Department Progress</h3>
+                    <p>Live macro-view of organizational task completions.</p>
+                    
+                    <div class="progress-list mt-20">
+                        <div class="progress-item hover-slide" style="margin-bottom: 20px;">
+                            <div class="p-info"><span>Engineering Matrix</span> <span>85%</span></div>
+                            <div class="progress-bar"><div class="progress-fill bg-success" style="width:85%"></div></div>
+                        </div>
+                        <div class="progress-item hover-slide" style="margin-bottom: 20px;">
+                            <div class="p-info"><span>UX / UI Design</span> <span>60%</span></div>
+                            <div class="progress-bar"><div class="progress-fill bg-primary" style="width:60%"></div></div>
+                        </div>
+                        <div class="progress-item hover-slide">
+                            <div class="p-info"><span>Marketing Sector</span> <span class="text-danger">30% (Stalled)</span></div>
+                            <div class="progress-bar"><div class="progress-fill bg-danger pulse-hover" style="width:30%"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-hr-notify" class="view-section hidden animate-up">
+                <div class="glass-card">
+                    <h3><i class="fas fa-broadcast-tower"></i> Organization Broadcast System</h3>
+                    <p>Push critical alerts directly to all active employee terminals.</p>
+                    <div class="support-form mt-20">
+                        <label>Transmission Classification</label>
+                        <select class="form-select glow-focus" id="broadcast-type">
+                            <option>[GENERAL]</option>
+                            <option>[POLICY UPDATE]</option>
+                            <option>[URGENT DIRECTIVE]</option>
+                        </select>
+                        <label style="margin-top: 15px; display: block;">Message Payload</label>
+                        <textarea class="form-textarea glow-focus" id="broadcast-msg" placeholder="Type transmission payload here..."></textarea>
+                        <button class="main-btn accent mt-20 pulse-hover" onclick="sendBroadcast()">Broadcast Signal</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-overload" class="view-section hidden animate-up">
+                <div class="glass-card admin-control-card">
+                    <div class="admin-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--glass-border); padding-bottom: 15px;">
+                        <h3 class="text-danger"><i class="fas fa-user-slash"></i> Automated Termination Matrix</h3>
+                        <span style="background: var(--admin-accent); color: white; padding: 5px 10px; border-radius: 5px; font-size: 12px; font-weight: bold; box-shadow: 0 0 10px rgba(239, 68, 68, 0.4);">Classified Access</span>
+                    </div>
+                    <p style="margin-top: 15px;">Identify personnel exceeding ML stress thresholds (>80%). Action required.</p>
+                    <div class="table-responsive mt-20">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Node ID</th>
+                                    <th>Personnel Name</th>
+                                    <th>Fatigue Risk</th>
+                                    <th>Current State</th>
+                                    <th>Executive Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-overload-table">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-profile" class="view-section hidden animate-up">
+                <div class="glass-card profile-card">
+                    <h3>System Identity Configuration</h3>
+                    <div class="profile-layout" style="display: flex; gap: 30px; margin-top: 20px; align-items: center;">
+                        <div class="profile-pic-section" style="text-align: center;">
+                            <img src="https://ui-avatars.com/api/?name=User" id="profile-img-preview" alt="Preview Avatar" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid var(--primary); box-shadow: 0 0 20px rgba(99,102,241,0.3);">
+                            <br>
+                            <input type="file" id="upload-photo" class="hidden-input" onchange="previewImage(event)" style="display:none" accept="image/*">
+                            <button onclick="document.getElementById('upload-photo').click()" class="sm-btn pulse-hover mt-10">Upload Avatar</button>
+                        </div>
+                        <div class="profile-form" style="flex: 1;">
+                            <div class="form-row">
+                                <div class="form-col"><label>Legal Designation (Name)</label><input type="text" id="prof-name" class="glow-focus"></div>
+                                <div class="form-col"><label>Registered Secure Email</label><input type="email" id="prof-email" readonly style="opacity: 0.7; cursor: not-allowed;"></div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-col"><label>Mobile Comm Link</label><input type="tel" id="prof-phone" placeholder="+1 (555) 000-0000" class="glow-focus"></div>
+                                <div class="form-col"><label>Current Security Clearance</label><input type="text" id="prof-role" value="Employee" disabled style="opacity: 0.7;"></div>
+                            </div>
+                            <button onclick="saveProfile()" class="main-btn mt-20 pulse-hover" style="width: 100%;">Sync Configuration to Database</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-tasks" class="view-section hidden animate-up">
+                <div class="glass-card">
+                    <h3>📝 Assigned Operatives</h3>
+                    <div class="task-list">
+                        <div class="task-item border-amber pulse-hover" style="margin-bottom: 15px; border-bottom: 1px solid var(--glass-border); padding-bottom: 15px; cursor:pointer;">
+                            <div class="task-details">
+                                <strong>System UI Overhaul Phase 2</strong><br>
+                                <small>Deadline: Oct 28, 2025 | Threat Level: Elevated</small>
+                            </div>
+                            <button class="sm-btn btn-amber pulse-hover" onclick="interactiveAction('Task parameter updated')">In Progress</button>
+                        </div>
+                        <div class="task-item border-danger pulse-hover" style="padding-bottom: 10px; cursor:pointer;">
+                            <div class="task-details">
+                                <strong>Core Node Security Patch</strong><br>
+                                <small>Deadline: Oct 25, 2025 | Threat Level: Maximum</small>
+                            </div>
+                            <button class="sm-btn btn-danger pulse-hover" onclick="interactiveAction('Task initiated')">Awaiting Action</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-attendance" class="view-section hidden animate-up">
+                <div class="attendance-grid card-grid">
+                    <div class="glass-card centered" style="text-align: center;">
+                        <h3>Active Time Tracker</h3>
+                        <div class="clock-display" id="current-time-ui" style="font-size: 28px; font-weight: bold; color: var(--success); margin: 20px 0; text-shadow: 0 0 10px rgba(16, 185, 129, 0.3);">09:15:33 AM</div>
+                        <p class="text-success" style="margin-bottom: 15px;">Session Link Established: 09:00 AM</p>
+                        <button class="main-btn bg-danger pulse-hover glow-btn" onclick="interactiveAction('Biometric Sign Out Recorded')" style="width: 100%;">Sever Connection (Clock Out)</button>
+                    </div>
+                    <div class="glass-card">
+                        <h3>Absence Requisition Form</h3>
+                        <form class="mini-form">
+                            <select class="form-select glow-focus" id="leave-type-select"><option>Medical Leave</option><option>Personal Leave</option><option>Unpaid Sabbatical</option></select>
+                            <input type="date" class="form-date mt-10 glow-focus" id="leave-date-input" style="margin-top: 10px;">
+                            <button type="button" onclick="transmitLiveRequest('Leave')" class="sm-btn accent pulse-hover w-100" style="width: 100%; margin-top: 15px;"><i class="fas fa-paper-plane"></i> Transmit Requisition to Admin</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-payroll" class="view-section hidden animate-up">
+                <div class="glass-card">
+                    <h3>💰 Financial Compensation Logs</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <tr><th>Fiscal Cycle</th><th>Net Distribution</th><th>Status Code</th><th>Export</th></tr>
+                            <tr class="hover-slide"><td>Q4 - Oct 2025</td><td>$4,500.00</td><td class="text-success">Cleared</td><td><button class="sm-btn pulse-hover" onclick="downloadPDF()">Export Record</button></td></tr>
+                            <tr class="hover-slide"><td>Q3 - Sep 2025</td><td>$4,500.00</td><td class="text-success">Cleared</td><td><button class="sm-btn pulse-hover" onclick="downloadPDF()">Export Record</button></td></tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-performance" class="view-section hidden animate-up">
+                <div class="glass-card">
+                    <h3>📈 ML Evaluated Node Performance</h3>
+                    <div class="metric-group" style="margin-top: 20px;">
+                        <label>Algorithmic Productivity Score (85%)</label>
+                        <div class="progress-bar" style="margin-bottom: 20px;"><div class="progress-fill bg-success glow-bar" style="width:85%"></div></div>
+                        <label>Network Collaboration Matrix (70%)</label>
+                        <div class="progress-bar"><div class="progress-fill bg-amber glow-bar" style="width:70%"></div></div>
+                    </div>
+                    <div class="manager-feedback" style="margin-top: 25px; padding-top: 15px; border-top: 1px solid var(--glass-border);">
+                        <p><strong>Supervisor Node Feedback:</strong></p>
+                        <blockquote class="quote-box" style="font-style: italic; opacity: 0.8; margin-top: 10px; border-left: 4px solid var(--primary); padding-left: 15px;">"Excellent data delivery on the core modules. Calibrate focus toward documentation for Q4."</blockquote>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-team" class="view-section hidden animate-up">
+                <div class="glass-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <h3>👥 Authorized Network Directory (Live CSV Data)</h3>
+                        <span class="sm-btn" style="background: var(--success);"><i class="fas fa-check-circle"></i> Synced</span>
+                    </div>
+                    <div class="team-grid mt-20" id="directory-grid">
+                        </div>
+                </div>
+            </div>
+
+            <div id="view-policy" class="view-section hidden animate-up">
+                <div class="glass-card">
+                    <h3>📘 Immutable Corporate Guidelines</h3>
+                    <ul class="policy-list mt-10">
+                        <li class="hover-slide" onclick="downloadPDF()" role="button" style="padding: 10px; cursor:pointer;"><i class="far fa-file-pdf text-danger"></i> Universal Code of Conduct 2026</li>
+                        <li class="hover-slide" onclick="downloadPDF()" role="button" style="padding: 10px; cursor:pointer;"><i class="far fa-file-pdf text-danger"></i> Information Security Directive (ISD)</li>
+                        <li class="hover-slide" onclick="downloadPDF()" role="button" style="padding: 10px; cursor:pointer;"><i class="far fa-file-pdf text-danger"></i> Decentralized Work Protocol</li>
+                        <li class="hover-slide" onclick="downloadPDF()" role="button" style="padding: 10px; cursor:pointer;"><i class="far fa-calendar-alt text-primary"></i> Organization Rest Schedule</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="view-support" class="view-section hidden animate-up">
+                <div class="glass-card">
+                    <h3>🎧 Automated IT Support & Grievance Routing</h3>
+                    <div class="support-form mt-20">
+                        <label>Triage Category Identification</label>
+                        <select class="form-select glow-focus" id="support-triage-select">
+                            <option>Hardware/Node Failure</option>
+                            <option>Authentication Lockout</option>
+                            <option>Payroll Discrepancy</option>
+                            <option>Security Breach Report</option>
+                            <option>HR Grievance</option>
+                        </select>
+                        <label style="margin-top: 15px; display: block;">Incident Description Payload</label>
+                        <textarea class="form-textarea glow-focus" id="support-desc-input" placeholder="Detail the system anomaly or grievance here..."></textarea>
+                        <button class="main-btn accent pulse-hover mt-20 glow-btn" onclick="transmitLiveRequest('Support/Grievance')"><i class="fas fa-satellite-dish"></i> Transmit Ticket to Admin</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="phone-modal" class="modal">
+        <div class="modal-content">
+            <h2>📱 Establish MFA Link</h2>
+            <p>Enter registered device coordinates</p>
+            <input type="tel" class="modal-input glow-focus" placeholder="+1 (000) 000-0000">
+            <button class="main-btn pulse-hover w-100" onclick="closePhoneModal()">Request Security Token</button>
+        </div>
+    </div>
+
+    <div id="email-otp-modal" class="modal">
+        <div class="modal-content">
+            <h2>📧 Identity Verification Matrix</h2>
+            <p>Secure payload sent to: <br><strong id="verify-email-display" class="text-primary"></strong></p>
+            <input type="text" id="email-otp-input" class="modal-input otp-field glow-focus" placeholder="123456" maxlength="6">
+            <div class="modal-actions mt-20">
+                <button onclick="verifyEmailOTP()" class="main-btn pulse-hover w-100 mb-10" style="margin-bottom: 10px;">Confirm & Initialize</button>
+                <button onclick="closeEmailModal()" class="ghost-btn w-100" style="color:var(--text-main); border-color:var(--text-muted);">Abort Operation</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    
+</body>
+</html>
